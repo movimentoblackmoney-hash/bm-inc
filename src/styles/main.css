@@ -329,6 +329,7 @@ button, input, select { font: inherit; color: inherit; }
 .coinvest__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .info-card { display: flex; flex-direction: column; gap: 20px; min-height: 340px; padding: 28px; background: #fff; border: 1px solid var(--extra-line); border-radius: var(--border-radius-lg); transition: transform var(--motion-duration-normal) var(--motion-timing-ease-out), box-shadow var(--motion-duration-normal) var(--motion-timing-ease-out); }
 .info-card__big { font-size: 48px; line-height: 67px; color: var(--abismo); font-variant-numeric: tabular-nums; }
+.info-card__kicker { min-height: 40px; font-weight: 600; font-size: 14px; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--neutral-text-low-emphasis); }
 .info-card h3 { font-weight: 500; font-size: 22px; line-height: 31px; color: var(--abismo); }
 .info-card p:last-child { font-size: 16px; line-height: 22px; color: var(--neutral-text-low-emphasis); }
 
@@ -1634,3 +1635,14 @@ h1, h2, h3, h4, h5, h6 { font-weight: 400; }
 }
 .site-footer__legal a { text-decoration: underline; text-underline-offset: 3px; }
 .site-footer__legal a:hover { color: var(--abismo); }
+
+/* Faixa de fotos (Afreektech) */
+.photo-band { background: #fff; }
+.photo-band__inner { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 24px; padding: 0 var(--page-x) 88px; }
+.photo-band__item { margin: 0; overflow: hidden; border-radius: var(--border-radius-lg); aspect-ratio: 5 / 7; background: var(--extra-surface-soft); }
+.photo-band__item--wide { aspect-ratio: auto; }
+.photo-band__item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) {
+  .photo-band__inner { grid-template-columns: 1fr 1fr; padding-bottom: 56px; }
+  .photo-band__item--wide { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+}

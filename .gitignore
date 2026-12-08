@@ -9,3 +9,8 @@ dist
 *.log
 desktop.ini
 .impeccable/
+
+# originais das fotos (o site usa só os .webp)
+.assets/fotos/*.png
+.assets/fotos/*.jpg
+.assets/fotos/*.jpeg

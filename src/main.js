@@ -39,10 +39,13 @@ document.addEventListener(
 );
 
 /* 1c. Modal do formulário: portas de entrada e CTAs abrem o <dialog> */
+let pendingDownload = null; // material liberado após o cadastro
 const contactDialog = document.querySelector('#contact-dialog');
 if (contactDialog) {
   document.addEventListener('click', (e) => {
     if (e.target.closest?.('[data-open-form]')) {
+      const opener = e.target.closest('[data-open-form]');
+      pendingDownload = opener.dataset.download ? { url: opener.dataset.download, name: opener.dataset.material || '' } : null;
       if (!contactDialog.open) contactDialog.showModal();
       contactDialog.querySelector('#lead-nome')?.focus();
     }
@@ -185,7 +188,7 @@ if (casesTrack && !reduceMotion) {
   [...casesTrack.children].forEach((li) => {
     const clone = li.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
-    clone.querySelector('a')?.setAttribute('tabindex', '-1');
+    clone.querySelector('img')?.setAttribute('alt', '');
     casesTrack.appendChild(clone);
   });
   casesTrack.classList.add('is-running');
@@ -246,6 +249,48 @@ if (heroVideo) {
     heroVideo.pause();
   } else {
     new IntersectionObserver(([e]) => (e.isIntersecting ? heroVideo.play().catch(() => {}) : heroVideo.pause())).observe(heroVideo);
+
+    // Com mouse: o movimento para a direita avança o vídeo e para a esquerda recua.
+    // Parado por um instante, volta a tocar sozinho. No toque, segue em loop.
+    const hero = heroVideo.closest('.home-hero');
+    if (hero && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let lastX = null;
+      let target = 0;
+      let raf = 0;
+      let idle = 0;
+      let scrubbing = false;
+      const step = () => {
+        raf = 0;
+        if (!scrubbing) return;
+        const gap = target - heroVideo.currentTime;
+        if (!heroVideo.seeking && Math.abs(gap) > 0.01) heroVideo.currentTime += gap * 0.35;
+        raf = requestAnimationFrame(step);
+      };
+      const release = () => {
+        clearTimeout(idle);
+        lastX = null;
+        if (!scrubbing) return;
+        scrubbing = false;
+        heroVideo.play().catch(() => {});
+      };
+      hero.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || !heroVideo.duration) return;
+        const dx = lastX === null ? 0 : e.clientX - lastX;
+        lastX = e.clientX;
+        if (!dx) return;
+        if (!scrubbing) {
+          scrubbing = true;
+          target = heroVideo.currentTime;
+          heroVideo.pause();
+        }
+        // uma travessia da tela percorre o vídeo inteiro
+        target = Math.min(heroVideo.duration - 0.05, Math.max(0, target + (dx / hero.clientWidth) * heroVideo.duration));
+        if (!raf) raf = requestAnimationFrame(step);
+        clearTimeout(idle);
+        idle = setTimeout(release, 1200);
+      });
+      hero.addEventListener('pointerleave', release);
+    }
   }
 }
 
@@ -255,7 +300,7 @@ if (heroVideo) {
 const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT;
 const FORM_TO = import.meta.env.VITE_FORM_TO || 'movimentoblackmoney@gmail.com';
 const FORM_SUBJECT = 'Contato - Site bminc';
-const FORM_LABELS = { diagnostico: 'Diagnóstico estratégico', relatorio: 'Relatório completo', territorial: 'Expansão territorial', estudo: 'Estudo — Sem o Negro, o Brasil não Cresce' };
+const FORM_LABELS = { diagnostico: 'Diagnóstico estratégico', relatorio: 'Relatório completo', territorial: 'Expansão territorial', estudo: 'Tese: O Brasil do quase' };
 
 document.querySelectorAll('form[data-form]').forEach((form) => {
   const status = form.querySelector('.form__status');
@@ -288,7 +333,7 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
     }
     const data = Object.fromEntries(new FormData(form).entries());
     const assunto = FORM_LABELS[form.dataset.form] || 'Contato pelo site';
-    const payload = { formulario: assunto, ...data };
+    const payload = { formulario: assunto, ...data, ...(pendingDownload ? { material: pendingDownload.name } : {}) };
     const submitBtn = form.querySelector('[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
     // 1) endpoint próprio (Vercel /api/contato) ou externo (VITE_FORM_ENDPOINT)
@@ -297,7 +342,18 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
       if (res.ok) {
         form.reset();
         form.dispatchEvent(new Event('bm:reset'));
-        say('Recebemos sua mensagem. Em breve entraremos em contato.');
+        if (pendingDownload && data.intencao === 'Acessar conteúdo') {
+          const dl = document.createElement('a');
+          dl.href = pendingDownload.url;
+          dl.download = '';
+          document.body.appendChild(dl);
+          dl.click();
+          dl.remove();
+          say('Cadastro recebido. O download da pesquisa começou.');
+          pendingDownload = null;
+        } else {
+          say('Recebemos sua mensagem. Em breve entraremos em contato.');
+        }
         if (submitBtn) submitBtn.disabled = false;
         return;
       }
@@ -329,7 +385,7 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
     '.home-hero .lead-text, .home-hero__ctas',
     'main h2:not(.sr-only), .section-head > p, .numbers__lead, .tese2__lead, .tese2__note, .fund__head p, .routing__head p, .cases__head .btn, .next__intro p',
   ];
-  const stagger = ['.tese2__list li', '.stat', '.fund__grid .info-card', '.routing__grid .rot-card', '.next__doors li'];
+  const stagger = ['.tese2__list li', '.stat', '.routing__grid .rot-card', '.next__doors li'];
   const mark = (el, delay = 0) => {
     if (el.hasAttribute('data-reveal') || el.closest('.sr-only')) return;
     el.setAttribute('data-reveal', '');
@@ -672,3 +728,13 @@ document.querySelectorAll('[data-spotlight]').forEach((el) => {
     kick();
   });
 })();
+
+/* Home, quem financia: a foto acompanha a frente apontada, focada ou tocada */
+document.querySelectorAll('[data-swap]').forEach((box) => {
+  const items = [...box.querySelectorAll('.swap__item')];
+  const show = (item) => items.forEach((el) => {
+    el.classList.toggle('is-active', el === item);
+    el.querySelector('.swap__btn').setAttribute('aria-pressed', String(el === item));
+  });
+  items.forEach((item) => ['pointerenter', 'focusin', 'click'].forEach((type) => item.addEventListener(type, () => show(item))));
+});

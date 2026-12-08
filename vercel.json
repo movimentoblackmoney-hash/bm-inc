@@ -17,14 +17,19 @@
       "permanent": true
     },
     {
-      "source": "/cases/petrobras",
-      "destination": "/case-petrobras",
-      "permanent": true
+      "source": "/case-petrobras",
+      "destination": "/",
+      "permanent": false
     },
     {
-      "source": "/cases/petrobras.html",
-      "destination": "/case-petrobras",
-      "permanent": true
+      "source": "/case-petrobras.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/cases/:path*",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

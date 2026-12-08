@@ -21,7 +21,7 @@
           aria-hidden="true"
           data-hero-video
         >
-          <source src="/figma/home/hero.mp4" type="video/mp4" />
+          <source src="/figma/home/hero-scrub.mp4" type="video/mp4" />
         </video>
         <div class="home-hero__overlay" aria-hidden="true"></div>
         <div class="home-hero__content">
@@ -39,7 +39,7 @@
       <!-- 2. A TESE (folha branca) -->
       <section class="op-model" id="tese" aria-labelledby="tese-title">
         <div class="tese2">
-          <h2 id="tese-title">O talento já existe. O que falta é conectá-lo ao crescimento.</h2>
+          <h2 id="tese-title">O talento já existe. O que falta é <span style="white-space: nowrap">conectá-lo</span> ao crescimento.</h2>
           <div class="tese2__copy">
             <p class="tese2__lead">O Brasil não precisa de mais uma promessa de inclusão. Precisa conectar talento, crédito, contratos e tecnologia às posições onde o valor é decidido.</p>
             <p class="tese2__note">A economia preta e periférica é economia brasileira. Quando ela fica fora, todo o país fica menor.</p>
@@ -80,8 +80,8 @@
                 <p class="stat__text">estimativa central de PIB potencial não realizado por ano.</p>
               </li>
               <li class="stat" data-stat="2">
-                <p class="stat__value" data-count-to="8.8" data-decimals="1" data-prefix="R$ " data-suffix=" mi">R$ 8,8 mi</p>
-                <p class="stat__text">em um convênio Petrobras no Leste Fluminense.</p>
+                <p class="stat__value" data-count-to="300" data-prefix="&gt; R$ " data-suffix=" bi">&gt; R$ 300 bi</p>
+                <p class="stat__text">que favelas e periferias movimentam em renda própria e consumo.</p>
               </li>
             </ul>
 
@@ -105,7 +105,7 @@
             <aside class="download-card" aria-labelledby="download-title">
               <div>
                 <h3 id="download-title">Quer entender o método por trás da tese?</h3>
-                <p class="download-card__meta">Leitura executiva do estudo “Sem o Negro, o Brasil não Cresce”</p>
+                <p class="download-card__meta">Leitura executiva da tese “O Brasil do quase”</p>
               </div>
               <a class="btn btn--primary btn--download" href="/metodologia.html">Conhecer a metodologia <span aria-hidden="true">→</span></a>
             </aside>
@@ -120,22 +120,25 @@
             <h2 id="fund-title">Financiar uma frente é investir na infraestrutura do próximo salto.</h2>
             <p>Empresas, governos, institutos e fundações podem apoiar projetos com escopo, governança e indicadores claros, da formação de turmas à execução territorial.</p>
           </header>
-          <div class="fund__grid">
-            <article class="info-card">
-              <p class="info-card__big">01</p>
-              <h3>Patrocínio de turmas</h3>
+          <div class="swap" data-swap>
+            <ul class="swap__list">
+            <li class="swap__item is-active">
+              <h3><button class="swap__btn" type="button" aria-pressed="true">Patrocínio de turmas</button></h3>
               <p>Formação técnica conectada às necessidades da economia digital.</p>
-            </article>
-            <article class="info-card">
-              <p class="info-card__big">02</p>
-              <h3>Programas de inovação</h3>
+              <img class="swap__img" src="/fotos/plateia-sorrindo.webp" alt="Participantes de camiseta roxa sorriem na plateia do Inovahack" width="1600" height="900" loading="lazy" decoding="async" />
+            </li>
+            <li class="swap__item">
+              <h3><button class="swap__btn" type="button" aria-pressed="false">Programas de inovação</button></h3>
               <p>Desafios reais, protótipos e pilotos para organizações.</p>
-            </article>
-            <article class="info-card">
-              <p class="info-card__big">03</p>
-              <h3>Convênios territoriais</h3>
+              <a class="link-underline hack-link" href="https://www.afreektech.com.br/inovahack/rio-2026" target="_blank" rel="noopener">Ver o Inovahack Rio 2026 <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
+              <img class="swap__img" src="/fotos/participante-microfone.webp" alt="Participante fala ao microfone no painel do Movimento Black Money" width="1600" height="1066" loading="lazy" decoding="async" />
+            </li>
+            <li class="swap__item">
+              <h3><button class="swap__btn" type="button" aria-pressed="false">Convênios territoriais</button></h3>
               <p>Execução local com capacidade de mobilização e prestação de contas.</p>
-            </article>
+              <img class="swap__img" src="/fotos/credenciamento.webp" alt="Participante recebe a sacola do evento no credenciamento do Inovahack" width="1600" height="1066" loading="lazy" decoding="async" />
+            </li>
+            </ul>
           </div>
         </div>
       </section>
@@ -184,33 +187,33 @@
       <section class="cases" id="cases" aria-labelledby="cases-title">
         <div class="cases__inner">
           <header class="cases__head">
-            <h2 id="cases-title">Contam com a confiança de quem pensa no futuro.</h2>
+            <h2 id="cases-title">Marcas que impulsionam o nosso ecossistema.</h2>
           </header>
           <div class="cases__viewport" data-cases>
             <ul class="cases__strip" aria-label="Organizações que confiam na Black Money" data-cases-track>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: Petrobras"><span class="case__logo" style="--w: 190px; --h: 36px"><img src="/figma/home/case-1.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 190px; --h: 36px"><img src="/figma/home/case-1.png" alt="Petrobras" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: iFood"><span class="case__logo" style="--w: 66.3px; --h: 35.1px"><img src="/figma/home/case-2.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 66.3px; --h: 35.1px"><img src="/figma/home/case-2.png" alt="iFood" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: Mover"><span class="case__logo" style="--w: 60px; --h: 36px"><img src="/figma/home/case-3.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 60px; --h: 36px"><img src="/figma/home/case-3.png" alt="Mover" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: Itaú"><span class="case__logo" style="--w: 50px; --h: 50px"><img src="/figma/home/case-4.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 50px; --h: 50px"><img src="/figma/home/case-4.png" alt="Itaú" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: SAP"><span class="case__logo" style="--w: 73px; --h: 36px"><img src="/figma/home/case-5.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 73px; --h: 36px"><img src="/figma/home/case-5.png" alt="SAP" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: Meta"><span class="case__logo" style="--w: 90px; --h: 18px"><img src="/figma/home/case-6.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 90px; --h: 18px"><img src="/figma/home/case-6.png" alt="Meta" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: Sebrae"><span class="case__logo" style="--w: 79px; --h: 36px"><img src="/figma/home/case-7.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 79px; --h: 36px"><img src="/figma/home/case-7.png" alt="Sebrae" /></span></div>
               </li>
               <li class="case">
-                <a href="/case-petrobras" aria-label="Ver case: BNDES"><span class="case__logo" style="--w: 92px; --h: 22px"><img src="/figma/home/case-8.png" alt="" /></span><span class="case__cta">Ver case <span aria-hidden="true">→</span></span></a>
+                <div class="case__card"><span class="case__logo" style="--w: 92px; --h: 22px"><img src="/figma/home/case-8.png" alt="BNDES" /></span></div>
               </li>
             </ul>
           </div>

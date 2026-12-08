@@ -38,7 +38,6 @@ export default defineConfig({
         afreektech: resolve(root, 'afreektech.html'),
         movimentoblackmoney: resolve(root, 'movimentoblackmoney.html'),
         metodologia: resolve(root, 'metodologia.html'),
-        'case-petrobras': resolve(root, 'case-petrobras.html'),
         'termos-de-uso': resolve(root, 'termos-de-uso.html'),
         'politica-de-privacidade': resolve(root, 'politica-de-privacidade.html'),
       },

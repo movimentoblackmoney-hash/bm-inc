@@ -1,40 +1,60 @@
-    <!-- Formulário (abre ao escolher uma porta de entrada) -->
+    <!-- Formulário (abre ao escolher uma porta de entrada). Referência: modal de inscrição Afreektech × Mover -->
     <dialog class="form-dialog" id="contact-dialog" aria-labelledby="dialog-title">
-      <form class="form form--dark" data-form="diagnostico" novalidate>
-        <div class="form-dialog__head">
-          <h2 id="dialog-title">Abrir conversa</h2>
-          <button class="form-dialog__close" type="button" data-close-dialog aria-label="Fechar formulário"><span aria-hidden="true">×</span></button>
-        </div>
-        <div class="field">
-          <label for="lead-intencao">Eu quero</label>
-          <select id="lead-intencao" name="intencao" required>
-            <option value="" selected disabled>Escolher uma porta de entrada</option>
-            <option>Contratar um projeto</option>
-            <option>Financiar uma frente</option>
-            <option>Acessar conteúdo</option>
-            <option>Falar sobre outro assunto</option>
-          </select>
-        </div>
-        <div class="field" data-other-field hidden>
-          <label for="lead-assunto">Conte o assunto</label>
-          <textarea id="lead-assunto" name="assunto" rows="3" placeholder="Do que você precisa? Quanto mais contexto, melhor."></textarea>
-        </div>
-        <div class="field">
-          <label for="lead-nome">Nome completo</label>
-          <input id="lead-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="lead-email">E-mail corporativo</label>
-            <input id="lead-email" name="email" type="email" placeholder="voce@organizacao.com.br" autocomplete="email" required />
+      <button class="form-dialog__close" type="button" data-close-dialog aria-label="Fechar formulário"><span aria-hidden="true">×</span></button>
+      <div class="form-dialog__col">
+        <!--@include logo tone="cream"-->
+        <h2 id="dialog-title">Abrir conversa</h2>
+        <p class="form-dialog__lead" data-dialog-lead>Conte o que você precisa e a gente indica a frente certa.</p>
+
+        <form class="form form-card" data-form="diagnostico" novalidate>
+          <fieldset class="choices">
+            <legend>O que você quer fazer?</legend>
+            <div class="choices__grid">
+              <label class="choice">
+                <input type="radio" name="intencao" value="Contratar um projeto" required />
+                <span class="choice__body"><strong>Contratar um projeto</strong><span>Inovação, formação e soluções sob medida</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="intencao" value="Financiar uma frente" required />
+                <span class="choice__body"><strong>Financiar uma frente</strong><span>Turmas, programas e convênios</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="intencao" value="Acessar conteúdo" required />
+                <span class="choice__body"><strong>Acessar conteúdo</strong><span>Tese e pesquisas para baixar</span></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="intencao" value="Falar sobre outro assunto" required />
+                <span class="choice__body"><strong>Outro assunto</strong><span>Conte para a gente</span></span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field" data-other-field hidden>
+            <label for="lead-assunto">Conte o assunto</label>
+            <textarea id="lead-assunto" name="assunto" rows="3" placeholder="Do que você precisa? Quanto mais contexto, melhor."></textarea>
           </div>
           <div class="field">
-            <label for="lead-org">Organização</label>
-            <input id="lead-org" name="organizacao" type="text" placeholder="Nome da organização" autocomplete="organization" required />
+            <label for="lead-nome">Nome completo</label>
+            <input id="lead-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required />
           </div>
-        </div>
-        <button class="btn btn--submit" type="submit" data-submit-cta><span data-submit-label>Abrir conversa</span> <span aria-hidden="true">→</span></button>
-        <p class="form__hint">Usaremos estas informações apenas para encaminhar a conversa à frente certa.</p>
-        <p class="form__status" role="status" aria-live="polite"></p>
-      </form>
+          <div class="field-row">
+            <div class="field">
+              <label for="lead-email">E-mail corporativo</label>
+              <input id="lead-email" name="email" type="email" placeholder="voce@organizacao.com.br" autocomplete="email" required />
+            </div>
+            <div class="field">
+              <label for="lead-org">Organização</label>
+              <input id="lead-org" name="organizacao" type="text" placeholder="Nome da organização" autocomplete="organization" required />
+            </div>
+          </div>
+          <button class="btn btn--primary form-card__submit" type="submit" data-submit-cta><span data-submit-label>Abrir conversa</span> <span aria-hidden="true">→</span></button>
+          <p class="form__status" role="status" aria-live="polite"></p>
+          <div class="form-done" data-done hidden tabindex="-1">
+            <h3 data-done-title></h3>
+            <p data-done-text></p>
+            <a class="link-underline" data-done-link href="/estudos/o-brasil-do-quase.pdf" download hidden>Não começou? Baixe por aqui</a>
+          </div>
+        </form>
+
+        <p class="form-dialog__legal">Usaremos estas informações apenas para encaminhar a conversa. <a href="/termos-de-uso.html" target="_blank" rel="noopener">Termos de uso</a> e <a href="/politica-de-privacidade.html" target="_blank" rel="noopener">Política de privacidade</a>.</p>
+      </div>
     </dialog>

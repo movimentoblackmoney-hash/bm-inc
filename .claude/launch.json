@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "bm-inc-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 }
+    { "name": "bm-inc-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "5173", "--strictPort"], "port": 5173 },
+    { "name": "mover-dev", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "../[Afreektech] Mover/afreektech-journey", "run", "dev", "--", "--port", "5180", "--strictPort"], "port": 5180 }
   ]
 }

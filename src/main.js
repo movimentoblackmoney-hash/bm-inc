@@ -30,10 +30,9 @@ document.addEventListener(
   'click',
   (e) => {
     const a = e.target.closest?.('[data-intent]');
-    const select = document.querySelector('#lead-intencao');
-    if (!a || !select) return;
-    const opt = [...select.options].find((o) => o.textContent.trim() === a.dataset.intent);
-    if (opt) select.value = opt.value;
+    if (!a) return;
+    const radio = document.querySelector(`#contact-dialog input[name="intencao"][value="${a.dataset.intent}"]`);
+    if (radio) radio.checked = true;
   },
   true
 );
@@ -46,6 +45,7 @@ if (contactDialog) {
     if (e.target.closest?.('[data-open-form]')) {
       const opener = e.target.closest('[data-open-form]');
       pendingDownload = opener.dataset.download ? { url: opener.dataset.download, name: opener.dataset.material || '' } : null;
+      contactDialog.querySelector('form')?.dispatchEvent(new Event('bm:open'));
       if (!contactDialog.open) contactDialog.showModal();
       contactDialog.querySelector('#lead-nome')?.focus();
     }
@@ -314,7 +314,9 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
     // validação inline: erro visível, associado ao campo (aria-describedby) e foco no primeiro inválido
     form.querySelectorAll('.field__error').forEach((n) => n.remove());
     form.querySelectorAll('[aria-invalid]').forEach((n) => n.removeAttribute('aria-invalid'));
-    const invalid = [...form.elements].filter((el) => el.willValidate && !el.checkValidity());
+    const invalid = [...form.elements]
+      .filter((el) => el.willValidate && !el.checkValidity())
+      .filter((el, i, all) => el.type !== 'radio' || all.findIndex((o) => o.name === el.name) === i);
     if (invalid.length) {
       invalid.forEach((el, i) => {
         const msg = el.validity.valueMissing ? 'Preencha este campo.' : el.type === 'email' ? 'Informe um e-mail válido, como nome@empresa.com.br.' : 'Confira este campo.';
@@ -324,8 +326,10 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
         err.textContent = msg;
         el.setAttribute('aria-invalid', 'true');
         el.setAttribute('aria-describedby', err.id);
-        el.insertAdjacentElement('afterend', err);
-        el.addEventListener('input', () => { el.removeAttribute('aria-invalid'); err.remove(); }, { once: true });
+        const group = el.type === 'radio' ? el.closest('fieldset') : null;
+        if (group) group.appendChild(err);
+        else el.insertAdjacentElement('afterend', err);
+        (group || el).addEventListener('input', () => { el.removeAttribute('aria-invalid'); err.remove(); }, { once: true });
         if (i === 0) el.focus();
       });
       say('Revise os campos destacados.', 'error');
@@ -333,28 +337,46 @@ document.querySelectorAll('form[data-form]').forEach((form) => {
     }
     const data = Object.fromEntries(new FormData(form).entries());
     const assunto = FORM_LABELS[form.dataset.form] || 'Contato pelo site';
-    const payload = { formulario: assunto, ...data, ...(pendingDownload ? { material: pendingDownload.name } : {}) };
+    const payload = { formulario: assunto, ...data, pagina: location.pathname, ...(pendingDownload ? { material: pendingDownload.name } : {}) };
     const submitBtn = form.querySelector('[type="submit"]');
+    const send = () => fetch(FORM_ENDPOINT || '/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), keepalive: true });
+    const done = (title, text, file) => {
+      const box = form.querySelector('[data-done]');
+      if (!box) return say(`${title} ${text}`);
+      box.querySelector('[data-done-title]').textContent = title;
+      box.querySelector('[data-done-text]').textContent = text;
+      const link = box.querySelector('[data-done-link]');
+      link.hidden = !file;
+      if (file) link.href = file;
+      form.reset();
+      form.dispatchEvent(new Event('bm:reset'));
+      form.classList.add('is-done');
+      box.hidden = false;
+      box.focus();
+    };
+
+    // Material: baixa na hora, sem depender do envio do cadastro
+    if (data.intencao === 'Acessar conteúdo') {
+      const material = pendingDownload || { url: '/estudos/o-brasil-do-quase.pdf', name: 'O Brasil do quase' };
+      payload.material = material.name;
+      send().catch(() => {});
+      const dl = document.createElement('a');
+      dl.href = material.url;
+      dl.download = '';
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      done('Tudo certo!', 'Seu download vai começar em instantes.', material.url);
+      return;
+    }
+
     if (submitBtn) submitBtn.disabled = true;
     // 1) endpoint próprio (Vercel /api/contato) ou externo (VITE_FORM_ENDPOINT)
     try {
-      const res = await fetch(FORM_ENDPOINT || '/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await send();
       if (res.ok) {
-        form.reset();
-        form.dispatchEvent(new Event('bm:reset'));
-        if (pendingDownload && data.intencao === 'Acessar conteúdo') {
-          const dl = document.createElement('a');
-          dl.href = pendingDownload.url;
-          dl.download = '';
-          document.body.appendChild(dl);
-          dl.click();
-          dl.remove();
-          say('Cadastro recebido. O download da pesquisa começou.');
-          pendingDownload = null;
-        } else {
-          say('Recebemos sua mensagem. Em breve entraremos em contato.');
-        }
         if (submitBtn) submitBtn.disabled = false;
+        done('Recebemos sua mensagem.', 'Em breve entraremos em contato.');
         return;
       }
     } catch { /* cai no e-mail */ }
@@ -609,28 +631,32 @@ document.querySelectorAll('[data-spotlight]').forEach((el) => {
   };
   document.querySelectorAll('form[data-form] select').forEach(enhance);
 
-  // CTA e campo "outro assunto"
+  // CTA, texto de apoio e campo "outro assunto"
   document.querySelectorAll('form[data-form]').forEach((form) => {
-    const intent = form.querySelector('#lead-intencao');
-    if (!intent) return;
+    if (!form.querySelector('[name="intencao"]')) return;
     const label = form.querySelector('[data-submit-label]');
+    const lead = form.closest('dialog')?.querySelector('[data-dialog-lead]');
     const other = form.querySelector('[data-other-field]');
     const otherInput = other?.querySelector('textarea');
     const update = () => {
-      const v = intent.value;
+      const v = new FormData(form).get('intencao') || '';
       if (label) label.textContent = CTA_BY_INTENT[v] || 'Abrir conversa';
+      if (lead) lead.textContent = v === 'Acessar conteúdo' ? 'Preencha para baixar o material. O download começa em seguida.' : 'Conte o que você precisa e a gente indica a frente certa.';
       if (other) {
         const show = v === 'Falar sobre outro assunto';
         other.hidden = !show;
         if (otherInput) otherInput.required = show;
       }
     };
-    intent.addEventListener('change', update);
+    form.addEventListener('change', update);
     form.addEventListener('bm:reset', update);
     form.addEventListener('reset', () => setTimeout(update));
-    // portas de entrada preenchem o campo por script: atualiza CTA e campo extra depois do clique
-    document.addEventListener('click', (e) => {
-      if (e.target.closest?.('[data-intent]')) setTimeout(() => { intent.dispatchEvent(new Event('change')); }, 0);
+    // ao abrir de novo, volta do aviso de envio para o formulário
+    form.addEventListener('bm:open', () => {
+      form.classList.remove('is-done');
+      const box = form.querySelector('[data-done]');
+      if (box) box.hidden = true;
+      update();
     });
     update();
   });

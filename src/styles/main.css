@@ -1004,7 +1004,9 @@ button, input, select { font: inherit; color: inherit; }
 /* BM Solutions · 4 etapas: cards correm na horizontal enquanto a dobra fica fixa (Figma 5080:316) */
 .steps2 { background: #fff; border-radius: 56px 56px 0 0; }
 .steps2__stage { display: flex; flex-direction: column; justify-content: center; gap: 64px; padding: 88px var(--page-x); overflow: clip; }
-.steps2.is-pinned .steps2__stage { position: sticky; top: 0; min-height: 100vh; }
+/* a dobra fixa centralizada na tela pelo top, sem min-height: evita o vão em branco antes do título */
+.steps2.is-pinned .steps2__stage { position: sticky; top: var(--stick-top, 0px); }
+.page--solutions .method__inner { padding-bottom: 40px; }
 .steps2__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .steps2__head h2 { max-width: 640px; font-weight: 400; font-size: clamp(40px, 4.36vw, 62px); line-height: 0.96; letter-spacing: -0.03em; color: var(--abismo); }
 .steps2__viewport { margin-right: calc(var(--page-x) * -1); overflow-x: auto; scrollbar-width: none; }
@@ -1824,3 +1826,9 @@ h1, h2, h3, h4, h5, h6 { font-weight: 400; }
 /* estado de envio */
 .form-dialog__col:has(.form-card.is-done) .form-dialog__lead { display: none; }
 .choice input { color-scheme: dark; }
+
+/* ═════════ Ajustes 12/2026 · sem palavra solta na última linha ═════════ */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+/* frases curtas de apoio: balance tem suporte mais amplo que pretty (Safari) */
+.routing__head p, .fund__head p, .numbers__lead, .tese2__note, .section-head > p, .next__intro p, .sol2-hero__aside p, .offer__note p { text-wrap: balance; }
